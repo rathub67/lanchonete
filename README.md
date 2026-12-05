@@ -1,4 +1,4 @@
-# Lanchonete da Cidade
+# Lanchonete do Federic
 
 Site estático e completo de uma lanchonete, feito apenas com **HTML + Tailwind CSS (CDN) + JavaScript puro**. Não precisa de build, instalação de dependências ou backend.
 

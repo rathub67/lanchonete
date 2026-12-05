@@ -1,7 +1,7 @@
 "use strict";
 
 /* ============================================================
-   LANCHONETE DA CIDADE — lógica do cardápio, sacola e reservas
+   LANCHONETE DO FEDERIC — lógica do cardápio, sacola e reservas
    Edite o CONFIG abaixo para trocar WhatsApp, taxa de entrega etc.
    ============================================================ */
 
@@ -43,7 +43,7 @@ const PRODUCTS = [
   // Burgers
   { id: "amarelinho", name: "Amarelinho", desc: "Burger 160g, queijo Palmyra, ovo frito, maionese da casa e tomate caqui.", price: 32.9, cat: "burgers", tag: "Clássico" },
   { id: "bombom-barbecue", name: "Bombom Barbecue", desc: "Burger 160g, cheddar, bacon crocante, picles, onion rings e barbecue defumado.", price: 36.9, cat: "burgers", tag: "Mais pedido" },
-  { id: "x-salada", name: "X-Salada da Cidade", desc: "Burger 140g, queijo prato, alface americana, tomate e maionese da casa.", price: 28.9, cat: "burgers" },
+  { id: "x-salada", name: "X-Salada do Federic", desc: "Burger 140g, queijo prato, alface americana, tomate e maionese da casa.", price: 28.9, cat: "burgers" },
   { id: "duplo-capricho", name: "Duplo Capricho", desc: "Dois burgers de 160g, dobro de queijo, bacon e molho especial da casa.", price: 44.9, cat: "burgers" },
   { id: "veggie-do-bairro", name: "Veggie do Bairro", desc: "Burger de grão-de-bico, queijo vegano, rúcula, tomate e maionese de castanha.", price: 34.9, cat: "burgers", tag: "Vegetariano" },
   { id: "picante-paulista", name: "Picante Paulista", desc: "Burger 160g, queijo pepper jack, jalapeño, cebola roxa e maionese de pimenta.", price: 37.9, cat: "burgers", tag: "Picante" },
@@ -55,7 +55,7 @@ const PRODUCTS = [
 
   // Saladas e bowls
   { id: "bowl-capricho", name: "Bowl Capricho", desc: "Mix de folhas, homus, tomate caqui, cenoura, pepino, ovo cozido e sementes.", price: 33.9, cat: "bowls", tag: "Leve" },
-  { id: "caesar-cidade", name: "Caesar da Cidade", desc: "Alface romana, frango grelhado, parmesão, croutons e molho caesar.", price: 31.9, cat: "bowls" },
+  { id: "caesar-cidade", name: "Caesar do Federic", desc: "Alface romana, frango grelhado, parmesão, croutons e molho caesar.", price: 31.9, cat: "bowls" },
   { id: "salada-verao", name: "Salada de Verão", desc: "Folhas, manga, tomate, cebola roxa, castanhas e vinagrete de limão.", price: 27.9, cat: "bowls" },
 
   // Porções
@@ -508,10 +508,10 @@ function applyCoupon() {
 function buildOrderMessage() {
   const entries = getCartEntries();
   const totals = getTotals();
-  const orderId = `LC${Date.now().toString().slice(-5)}`;
+  const orderId = `LF${Date.now().toString().slice(-5)}`;
   const isDelivery = fulfillment === "delivery";
   const lines = [
-    "*NOVO PEDIDO — Lanchonete da Cidade*",
+    "*NOVO PEDIDO — Lanchonete do Federic*",
     `Pedido: #${orderId}`,
     "",
     `*Cliente:* ${customerName.value.trim()}`,
@@ -625,7 +625,7 @@ function setupReservation() {
     });
 
     const lines = [
-      "*PEDIDO DE RESERVA — Lanchonete da Cidade*",
+      "*PEDIDO DE RESERVA — Lanchonete do Federic*",
       "",
       `*Nome:* ${name}`,
       `*WhatsApp:* ${phone}`,
