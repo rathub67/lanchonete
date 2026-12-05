@@ -2,10 +2,12 @@
 
 Site estático e completo de uma lanchonete, feito apenas com **HTML + Tailwind CSS (CDN) + JavaScript puro**. Não precisa de build, instalação de dependências ou backend.
 
+🔗 **Site publicado:** https://rathub67.github.io/lanchonete/
+
 ## O que o site tem
 
 - Página inicial com identidade visual retrô (verde-água, amarelo e creme)
-- Cardápio completo com **9 categorias e 35 itens**, busca e filtros
+- Cardápio completo com **9 categorias e 33 itens**, busca e filtros
 - **Sacola funcional**: adicionar/remover itens, quantidades, cupom `CIDADE10`, taxa de entrega, frete grátis acima de R$ 60 e retirada na unidade
 - **Checkout pelo WhatsApp** com resumo automático do pedido (sem gateway de pagamento)
 - Formulário de **reservas** que também envia tudo pronto pelo WhatsApp
@@ -69,23 +71,21 @@ No rodapé de `index.html`, procure por `Integrantes`, `Disciplina`, `Curso` e `
 
 As imagens estão em `images/` e são fotos livres do [Unsplash](https://unsplash.com/license), baixadas localmente para o site ficar autossuficiente. Você pode substituir cada arquivo mantendo o mesmo nome, ou trocar os caminhos no HTML.
 
-## Publicar no GitHub Pages
+## Publicado no GitHub Pages
 
-1. Crie um repositório no GitHub (por exemplo, `lanchonete`).
-2. Envie os arquivos para a branch `main`:
-   ```bash
-   git init
-   git add .
-   git commit -m "Lanchonete da Cidade"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/lanchonete.git
-   git push -u origin main
-   ```
-3. No repositório, abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**, branch `main` e pasta `/ (root)`. Salve.
-5. Em alguns minutos o site fica disponível em `https://SEU-USUARIO.github.io/lanchonete/`.
+O site já está no ar em **https://rathub67.github.io/lanchonete/**, hospedado no GitHub Pages a partir da branch `main` (pasta raiz), com o repositório em https://github.com/rathub67/lanchonete.
 
-O site é 100% estático, então funciona direto no GitHub Pages — sem workflow, sem build.
+Para publicar uma atualização, basta enviar as mudanças para a branch `main`:
+
+```bash
+git add .
+git commit -m "Atualiza o site"
+git push origin main
+```
+
+O GitHub Pages reconstrói automaticamente em alguns instantes. O site é 100% estático — sem workflow, sem build.
+
+Caso queira publicar em outra conta, crie um repositório novo, envie os arquivos e ative em **Settings → Pages → Deploy from a branch → main → / (root)**.
 
 ## Observações
 
