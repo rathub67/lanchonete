@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Lanchonete da Cidade">
+  <rect width="64" height="64" rx="16" fill="#a8c1c5"/>
+  <g stroke="#ffca35" stroke-width="7" stroke-linecap="round">
+    <path d="M32 11v42"/>
+    <path d="M13.8 21.5l36.4 21"/>
+    <path d="M50.2 21.5l-36.4 21"/>
+  </g>
+  <circle cx="32" cy="32" r="5.5" fill="#24211e"/>
+</svg>

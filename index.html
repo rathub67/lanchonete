@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lanchonete da Cidade — Hambúrgueres, bowls e delivery em São Paulo</title>
+  <meta name="description" content="Hambúrgueres feitos na hora, bowls fresquinhos, milk-shakes e café da manhã. Peça pelo WhatsApp, retire na unidade ou receba em casa. Aberto todos os dias, das 11h às 23h.">
+  <meta name="theme-color" content="#a8c1c5">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="Lanchonete da Cidade">
+  <meta property="og:description" content="Toda hora, no capricho! Hambúrgueres, bowls, milk-shakes e delivery em São Paulo.">
+  <meta property="og:image" content="images/hero-burger.jpg">
+  <meta property="og:locale" content="pt_BR">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#24211e',
+            cream: '#fbf6ea',
+            butter: '#f3dfa9',
+            sun: '#ffca35',
+            teal: '#a8c1c5',
+            'teal-deep': '#5f868b',
+            cherry: '#b5243e',
+            leaf: '#2f5d4f'
+          },
+          fontFamily: {
+            display: ['"Archivo Black"', 'system-ui', 'sans-serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 18px 45px -20px rgba(36,33,30,.35)',
+            card: '0 10px 30px -18px rgba(36,33,30,.4)',
+            pop: '0 24px 60px -24px rgba(36,33,30,.5)'
+          },
+          animation: {
+            marquee: 'marquee 30s linear infinite',
+            float: 'float 6s ease-in-out infinite',
+            'pop-in': 'popIn .28s ease-out'
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0)' },
+              '100%': { transform: 'translateX(-50%)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' }
+            },
+            popIn: {
+              '0%': { transform: 'scale(.9)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' }
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html { scroll-padding-top: 96px; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    ::selection { background: #ffca35; color: #24211e; }
+
+    .checker {
+      background-color: #fbf6ea;
+      background-image:
+        linear-gradient(45deg, #24211e 25%, transparent 25%, transparent 75%, #24211e 75%),
+        linear-gradient(45deg, #24211e 25%, transparent 25%, transparent 75%, #24211e 75%);
+      background-size: 22px 22px;
+      background-position: 0 0, 11px 11px;
+    }
+    .dots-bg {
+      background-image: radial-gradient(rgba(36, 33, 30, .14) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .7s cubic-bezier(.2, .7, .3, 1), transform .7s cubic-bezier(.2, .7, .3, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    .field {
+      width: 100%;
+      border-radius: .9rem;
+      border: 1px solid rgba(36, 33, 30, .16);
+      background: #fbf6ea;
+      padding: .8rem 1rem;
+      font-size: .875rem;
+      line-height: 1.4;
+      color: #24211e;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+    }
+    .field:focus {
+      outline: none;
+      border-color: #5f868b;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(168, 193, 197, .3);
+    }
+    .field::placeholder { color: rgba(36, 33, 30, .4); }
+    select.field {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324211e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 16px;
+      padding-right: 2.5rem;
+    }
+
+    .menu-row { border-bottom: 1px dashed rgba(36, 33, 30, .18); }
+    .menu-row:last-child { border-bottom: 0; }
+    .menu-filter {
+      white-space: nowrap;
+      border-radius: 9999px;
+      border: 1px solid rgba(36, 33, 30, .15);
+      background: #fff;
+      padding: .55rem .95rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: rgba(36, 33, 30, .65);
+      transition: all .2s;
+    }
+    .menu-filter:hover { border-color: #24211e; color: #24211e; }
+    .menu-filter.is-active { background: #24211e; border-color: #24211e; color: #fbf6ea; }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      height: 2px;
+      width: 0;
+      background: #ffca35;
+      transition: width .25s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: #ffffff; }
+
+    #mobileMenu { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    #mobileMenu.open { max-height: 540px; }
+    #mobileMenuBtn span { transition: transform .3s, opacity .2s; }
+    #mobileMenuBtn.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    #mobileMenuBtn.is-open span:nth-child(2) { opacity: 0; }
+    #mobileMenuBtn.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    #cartOverlay { transition: opacity .3s; }
+    #cartOverlay.closed { opacity: 0; pointer-events: none; }
+    #cartDrawer { transition: transform .38s cubic-bezier(.4, 0, .2, 1); }
+    #cartDrawer.closed { transform: translateX(102%); }
+    body.no-scroll { overflow: hidden; }
+
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-plus { transform: rotate(45deg); }
+    .faq-plus { transition: transform .25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .animate-marquee, .animate-float { animation: none !important; }
+      #cartDrawer, #cartOverlay, #mobileMenu, #mobileMenuBtn span { transition: none !important; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Lanchonete da Cidade",
+    "servesCuisine": ["Hambúrgueres", "Lanches", "Saladas"],
+    "priceRange": "$$",
+    "telephone": "+55-11-99999-9999",
+    "image": "images/hero-burger.jpg",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Alameda dos Maracatins, 1200",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "addressCountry": "BR"
+    },
+    "openingHours": "Mo-Su 11:00-23:00"
+  }
+  </script>
+</head>
+
+<body class="bg-cream font-sans text-ink antialiased">
+
+  <a href="#inicio" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-cream">Pular para o conteúdo</a>
+
+  <!-- BARRA DE AVISOS -->
+  <div class="bg-ink text-cream">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] sm:text-[11px]">
+      <p class="flex items-center gap-2">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        <span id="openStatus">Aberto todos os dias · 11h às 23h</span>
+      </p>
+      <p class="hidden sm:block text-cream/75">Frete grátis acima de R$ 60 <span class="mx-2 text-sun">✳</span> Peça pelo WhatsApp</p>
+    </div>
+  </div>
+
+  <!-- CABEÇALHO -->
+  <header id="siteHeader" class="sticky top-0 z-50 bg-[#4f7378] text-white backdrop-blur transition-shadow duration-300">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3.5">
+
+      <a href="#inicio" class="group flex items-center gap-3" aria-label="Lanchonete da Cidade — início">
+        <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-sun text-2xl font-black leading-none text-ink transition duration-500 group-hover:rotate-90">✳</span>
+        <span class="leading-none">
+          <span class="block font-display text-base uppercase tracking-tight sm:text-lg">Lanchonete</span>
+          <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.34em] text-white">da Cidade</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-[11px] font-bold uppercase tracking-wide lg:flex" aria-label="Navegação principal">
+        <a href="#inicio" class="nav-link" data-nav="inicio">Início</a>
+        <a href="#cardapio" class="nav-link" data-nav="cardapio">Cardápio</a>
+        <a href="#delivery" class="nav-link" data-nav="delivery">Delivery</a>
+        <a href="#unidades" class="nav-link" data-nav="unidades">Nossas casas</a>
+        <a href="#reservas" class="nav-link" data-nav="reservas">Reservas</a>
+        <a href="#sobre" class="nav-link" data-nav="sobre">Sobre</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#cardapio" class="hidden rounded-full bg-ink px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry sm:inline-flex">
+          Pedir agora
+        </a>
+
+        <button id="cartBtn" class="relative grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/10 transition hover:bg-white hover:text-ink" aria-label="Abrir sacola de pedidos">
+          <i data-lucide="shopping-bag" class="h-5 w-5"></i>
+          <span class="cart-count absolute -right-1 -top-1 hidden h-5 min-w-[1.25rem] place-items-center rounded-full bg-sun px-1 text-[10px] font-black text-ink">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" class="grid h-11 w-11 place-items-center rounded-full border border-white/30 bg-white/10 transition hover:bg-white/20 lg:hidden" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="flex w-5 flex-col gap-1.5">
+            <span class="block h-0.5 w-full rounded bg-white"></span>
+            <span class="block h-0.5 w-full rounded bg-white"></span>
+            <span class="block h-0.5 w-full rounded bg-white"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="lg:hidden" aria-hidden="true" inert>
+      <nav class="mx-auto max-w-7xl px-5 pb-6 pt-1" aria-label="Navegação mobile">
+        <div class="grid gap-1 text-sm font-bold uppercase tracking-wide">
+          <a href="#inicio" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Início</a>
+          <a href="#cardapio" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Cardápio</a>
+          <a href="#delivery" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Delivery</a>
+          <a href="#unidades" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Nossas casas</a>
+          <a href="#reservas" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Reservas</a>
+          <a href="#instagram" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Instagram</a>
+          <a href="#sobre" class="rounded-xl px-4 py-3 transition hover:bg-white/15">Sobre</a>
+        </div>
+        <a href="#cardapio" class="mt-3 flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-4 text-xs font-bold uppercase tracking-widest text-cream">
+          Pedir agora
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="relative overflow-hidden bg-cream dots-bg">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-sun/40 blur-3xl"></div>
+      <div class="pointer-events-none absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-teal/40 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-14 px-5 py-16 md:py-20 lg:grid-cols-12 lg:gap-10 lg:py-24">
+
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/70 shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-cherry"></span>
+            Desde 2003 · São Paulo
+          </span>
+
+          <h1 class="mt-6 font-display text-[2.6rem] uppercase leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl xl:text-[4.4rem]">
+            Toda hora,<br>
+            <span class="relative inline-block">
+              <span class="absolute inset-x-0 bottom-1 h-4 -rotate-1 bg-sun/80 sm:h-5" aria-hidden="true"></span>
+              <span class="relative">no capricho!</span>
+            </span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-7 text-ink/65">
+            Hambúrgueres feitos na hora, bowls fresquinhos e aquele milk-shake de dar saudade.
+            Há mais de 20 anos, a Lanchonete da Cidade recebe todo mundo com alegria — do café
+            da manhã ao último pedido da noite.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#cardapio" class="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-[11px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+              Ver cardápio
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-white px-7 py-4 text-[11px] font-bold uppercase tracking-widest text-ink transition hover:border-ink">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              Pedir no WhatsApp
+            </a>
+          </div>
+
+          <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-ink/10 pt-6 text-sm">
+            <div>
+              <div class="flex items-center gap-1 text-sun" aria-hidden="true">★★★★★</div>
+              <p class="mt-1 text-xs text-ink/70"><strong class="text-ink">4,9</strong> no Google · +2 mil avaliações</p>
+            </div>
+            <div>
+              <p class="font-display text-lg leading-none">+20 anos</p>
+              <p class="mt-1 text-xs text-ink/70">de história e capricho</p>
+            </div>
+            <div>
+              <p class="font-display text-lg leading-none">30–45 min</p>
+              <p class="mt-1 text-xs text-ink/70">para receber em casa</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+          <div class="pointer-events-none absolute -inset-6 rotate-3 rounded-[2.5rem] bg-teal/60" aria-hidden="true"></div>
+          <div class="relative rotate-2 rounded-[2rem] border-[6px] border-ink bg-white p-2 shadow-pop transition duration-500 hover:rotate-0">
+            <img src="images/hero-burger.jpg" alt="Hambúrguer artesanal com queijo derretido, bacon e salada" class="h-[360px] w-full rounded-[1.55rem] object-cover sm:h-[440px] lg:h-[500px]" width="1800" height="1200" fetchpriority="high">
+          </div>
+
+          <div class="absolute -left-3 top-6 flex items-center gap-3 rounded-2xl border border-ink/5 bg-white px-4 py-3 shadow-soft sm:-left-6">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-sun/30 text-sun">
+              <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+            </span>
+            <div>
+              <p class="font-display text-sm leading-none">4,9</p>
+              <p class="mt-1 text-[10px] font-semibold uppercase tracking-wide text-ink/65">2 mil avaliações</p>
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 right-0 flex items-center gap-3 rounded-2xl border border-ink/5 bg-white px-4 py-3 shadow-soft sm:-right-4">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-leaf/10 text-leaf">
+              <i data-lucide="bike" class="h-5 w-5"></i>
+            </span>
+            <div>
+              <p class="font-display text-sm leading-none">Entrega rápida</p>
+              <p class="mt-1 text-[10px] font-semibold uppercase tracking-wide text-ink/65">30–45 min · até 5 km</p>
+            </div>
+          </div>
+
+          <div class="absolute -right-2 top-1/2 hidden -translate-y-1/2 rotate-6 rounded-xl border-2 border-ink bg-sun px-3 py-2 text-center text-[10px] font-black uppercase leading-tight tracking-wide shadow-card sm:block">
+            Frete grátis<br>acima de R$ 60
+          </div>
+        </div>
+      </div>
+
+      <div class="checker h-4 w-full"></div>
+    </section>
+
+    <!-- FAIXA ANIMADA -->
+    <div class="overflow-hidden border-b border-ink/10 bg-sun py-3.5">
+      <div class="flex w-max animate-marquee">
+        <div class="flex shrink-0 items-center gap-8 px-4 font-display text-xs uppercase tracking-widest text-ink sm:text-sm">
+          <span>X-Egg no capricho</span><span class="text-cherry">✳</span>
+          <span>Bowls fresquinhos</span><span class="text-cherry">✳</span>
+          <span>Milk-shake cremoso</span><span class="text-cherry">✳</span>
+          <span>Café da manhã até 11h</span><span class="text-cherry">✳</span>
+          <span>Delivery em toda a região</span><span class="text-cherry">✳</span>
+        </div>
+        <div class="flex shrink-0 items-center gap-8 px-4 font-display text-xs uppercase tracking-widest text-ink sm:text-sm" aria-hidden="true">
+          <span>X-Egg no capricho</span><span class="text-cherry">✳</span>
+          <span>Bowls fresquinhos</span><span class="text-cherry">✳</span>
+          <span>Milk-shake cremoso</span><span class="text-cherry">✳</span>
+          <span>Café da manhã até 11h</span><span class="text-cherry">✳</span>
+          <span>Delivery em toda a região</span><span class="text-cherry">✳</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESTAQUES -->
+    <section id="destaques" class="bg-cream py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="flex flex-wrap items-end justify-between gap-5" data-reveal>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Direto da chapa</p>
+            <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Destaques do cardápio</h2>
+            <p class="mt-3 max-w-xl text-sm leading-6 text-ink/70">
+              Todo mundo tem um jeito Lanchonete da Cidade de se sentir em casa. Estes são os queridinhos da cidade.
+            </p>
+          </div>
+          <a href="#cardapio" class="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-ink/70 transition hover:text-cherry">
+            Ver tudo
+            <i data-lucide="arrow-right" class="h-4 w-4 transition group-hover:translate-x-1"></i>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+
+          <article class="group flex flex-col overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/amarelinho.jpg" alt="Amarelinho: burger com ovo frito, queijo e tomate" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1200" height="800">
+              <span class="absolute left-4 top-4 rounded-full bg-sun px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-ink shadow-sm">Clássico da casa</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-lg leading-tight">Amarelinho</h3>
+                <span class="font-display text-base text-cherry">R$ 32,90</span>
+              </div>
+              <p class="mt-2 flex-1 text-sm leading-6 text-ink/70">
+                Pra quem ama um X-Egg: burger de 160g, queijo Palmyra, ovo frito, maionese da casa e tomate caqui.
+              </p>
+              <button type="button" data-add="amarelinho" class="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                Adicionar à sacola
+              </button>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/bowl.jpg" alt="Bowl Capricho com folhas, homus, tomate, pepino, ovo e sementes" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1200" height="800">
+              <span class="absolute left-4 top-4 rounded-full bg-teal px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-ink shadow-sm">Leve e fresquinho</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-lg leading-tight">Bowl Capricho</h3>
+                <span class="font-display text-base text-cherry">R$ 33,90</span>
+              </div>
+              <p class="mt-2 flex-1 text-sm leading-6 text-ink/70">
+                No estilo cobb: mix de folhas, homus, tomate caqui, cenoura, pepino, ovo cozido e sementes.
+              </p>
+              <button type="button" data-add="bowl-capricho" class="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                Adicionar à sacola
+              </button>
+            </div>
+          </article>
+
+          <article class="group flex flex-col overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/bombom.jpg" alt="Bombom Barbecue com bacon, cheddar, picles e molho barbecue" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1200" height="800">
+              <span class="absolute left-4 top-4 rounded-full bg-cherry px-3 py-1.5 text-[10px] font-black uppercase tracking-wide text-white shadow-sm">Mais pedido</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <div class="flex items-baseline justify-between gap-3">
+                <h3 class="font-display text-lg leading-tight">Bombom Barbecue</h3>
+                <span class="font-display text-base text-cherry">R$ 36,90</span>
+              </div>
+              <p class="mt-2 flex-1 text-sm leading-6 text-ink/70">
+                Nosso clássico bombom com bacon crocante, barbecue defumado, cheddar, picles e molho especial.
+              </p>
+              <button type="button" data-add="bombom-barbecue" class="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+                <i data-lucide="plus" class="h-4 w-4"></i>
+                Adicionar à sacola
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- COMBO -->
+        <div class="relative mt-14 overflow-hidden rounded-[2rem] bg-ink text-cream shadow-pop" data-reveal>
+          <div class="grid lg:grid-cols-2">
+            <div class="relative h-64 overflow-hidden lg:h-auto">
+              <img src="images/combo.jpg" alt="Combo com hambúrguer, batatas fritas e bebida" class="h-full w-full object-cover" loading="lazy" width="1200" height="800">
+              <span class="absolute left-5 top-5 rounded-full bg-sun px-4 py-2 text-[10px] font-black uppercase tracking-widest text-ink">Oferta do dia</span>
+            </div>
+            <div class="relative flex flex-col justify-center p-7 sm:p-10 lg:p-14">
+              <span class="pointer-events-none absolute -right-6 -top-8 font-display text-[9rem] leading-none text-white/5" aria-hidden="true">✳</span>
+              <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-sun">Combina com fome</p>
+              <h3 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Combo Capricho</h3>
+              <p class="mt-3 max-w-md text-sm leading-6 text-cream/65">
+                Amarelinho + fritas da casa + refrigerante lata. O jeito mais gostoso de matar a fome sem gastar muito.
+              </p>
+              <div class="mt-6 flex flex-wrap items-end gap-3">
+                <span class="font-display text-3xl text-sun">R$ 49,90</span>
+                <span class="pb-1 text-sm text-cream/65 line-through">R$ 63,70</span>
+                <span class="mb-1 rounded-full bg-leaf/30 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-200">Economize R$ 13,80</span>
+              </div>
+              <button type="button" data-add="combo-capricho" class="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-sun px-6 py-4 text-[11px] font-black uppercase tracking-widest text-ink transition hover:bg-white sm:w-auto sm:self-start">
+                <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                Adicionar combo
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CARDÁPIO COMPLETO -->
+    <section id="cardapio" class="relative bg-butter/60 py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Feito na hora</p>
+            <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">O cardápio completo</h2>
+            <p class="mt-3 max-w-xl text-sm leading-6 text-ink/70">
+              Burgers, sanduíches, bowls, porções, doces e bebidas. Escolha seus favoritos e monte a sacola.
+            </p>
+          </div>
+
+          <label class="relative block w-full sm:w-72">
+            <span class="sr-only">Buscar no cardápio</span>
+            <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/65"></i>
+            <input id="menuSearch" type="search" autocomplete="off" placeholder="Buscar no cardápio..." class="w-full rounded-full border border-ink/15 bg-white py-3.5 pl-11 pr-4 text-sm text-ink shadow-sm outline-none transition placeholder:text-ink/65 focus:border-teal-deep focus:ring-4 focus:ring-teal/30">
+          </label>
+        </div>
+
+        <div id="menuFilters" class="mt-8 flex gap-2 overflow-x-auto pb-2" role="tablist" aria-label="Categorias do cardápio"></div>
+
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-2">
+          <p id="menuCount" class="text-[11px] font-bold uppercase tracking-widest text-ink/65" aria-live="polite">Carregando...</p>
+          <p class="hidden items-center gap-1.5 text-[11px] font-semibold text-ink/65 sm:flex">
+            <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+            Preços em reais · imagens ilustrativas
+          </p>
+        </div>
+
+        <div class="mt-3 rounded-[2rem] border border-ink/10 bg-white/80 p-5 shadow-card backdrop-blur-sm sm:p-8">
+          <div id="menuGrid" class="grid gap-x-12 md:grid-cols-2" aria-live="polite"></div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center text-sm text-ink/70">
+          <span>Alguma restrição alimentar ou ingrediente especial?</span>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-bold text-cherry underline-offset-4 hover:underline">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            Fale com a gente
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION_DELIVERY -->
+
+    <!-- DELIVERY -->
+    <section id="delivery" class="relative overflow-hidden bg-teal py-20">
+      <div class="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-white/20 blur-3xl"></div>
+
+      <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-2">
+
+        <div class="relative" data-reveal>
+          <div class="overflow-hidden rounded-[2rem] border-[6px] border-white/60 shadow-pop">
+            <img src="images/delivery.jpg" alt="Sacola de delivery com hambúrguer, batatas e milk-shake" class="h-[340px] w-full object-cover sm:h-[420px]" loading="lazy" width="1400" height="933">
+          </div>
+          <div class="absolute -bottom-5 left-5 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-soft sm:left-8">
+            <span class="grid h-10 w-10 place-items-center rounded-full bg-sun/30 text-ink">
+              <i data-lucide="timer" class="h-5 w-5"></i>
+            </span>
+            <div>
+              <p class="font-display text-sm leading-none">Entrega em 30–45 min</p>
+              <p class="mt-1 text-[10px] font-semibold uppercase tracking-wide text-ink/65">Embalagem térmica garantida</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-reveal>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-ink/80">Do nosso balcão pra sua casa</p>
+          <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Delivery do jeito que você gosta</h2>
+          <p class="mt-4 max-w-lg text-sm leading-6 text-ink/80">
+            Seja rústica ou palito, burger ou salada, a LC vai bem a qualquer momento. Peça direto pelo WhatsApp
+            ou pelo iFood e acompanhe seu pedido até a porta.
+          </p>
+
+          <div class="mt-7 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl bg-white/80 p-4">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-xs text-cream">1</span>
+              <p class="mt-3 text-sm font-bold">Monte a sacola</p>
+              <p class="mt-1 text-xs leading-5 text-ink/70">Escolha seus itens no cardápio.</p>
+            </div>
+            <div class="rounded-2xl bg-white/80 p-4">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-xs text-cream">2</span>
+              <p class="mt-3 text-sm font-bold">Envie o pedido</p>
+              <p class="mt-1 text-xs leading-5 text-ink/70">Finalize direto no WhatsApp.</p>
+            </div>
+            <div class="rounded-2xl bg-white/80 p-4">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-ink font-display text-xs text-cream">3</span>
+              <p class="mt-3 text-sm font-bold">Receba em casa</p>
+              <p class="mt-1 text-xs leading-5 text-ink/70">Pagamento na entrega ou Pix.</p>
+            </div>
+          </div>
+
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="https://www.ifood.com.br/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-sun px-7 py-4 text-[11px] font-black uppercase tracking-widest text-ink transition hover:bg-white">
+              <i data-lucide="utensils" class="h-4 w-4"></i>
+              Pedir pelo iFood
+            </a>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-[11px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+              <i data-lucide="message-circle" class="h-4 w-4"></i>
+              Pedir no WhatsApp
+            </a>
+          </div>
+
+          <p class="mt-4 flex items-center gap-2 text-xs font-semibold text-ink/80">
+            <i data-lucide="badge-check" class="h-4 w-4"></i>
+            Frete grátis em pedidos acima de R$ 60 · taxa de R$ 7,90 para entregas
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <section id="unidades" class="bg-cream py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Venha nos visitar</p>
+          <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">São Paulo tem muitas histórias.<br class="hidden sm:block"> Faça sua reserva.</h2>
+          <p class="mt-4 text-sm leading-6 text-ink/70">
+            Três casas, o mesmo capricho. Escolha a mais perto de você, confira o horário e reserve sua mesa.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+
+          <article class="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/salao.jpg" alt="Salão da unidade Moema" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1600" height="1067">
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-leaf shadow-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Aberto hoje
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-xl uppercase">Moema</h3>
+              <p class="mt-3 flex items-start gap-2 text-sm leading-6 text-ink/70">
+                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cherry"></i>
+                Alameda dos Maracatins, 1200<br>Moema · São Paulo — SP
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="clock" class="h-4 w-4 shrink-0 text-cherry"></i>
+                Todos os dias · 11h às 23h
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="phone" class="h-4 w-4 shrink-0 text-cherry"></i>
+                <a href="tel:+551140028922" class="hover:text-cherry">(11) 4002-8922</a>
+              </p>
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=Alameda+dos+Maracatins+1200+Moema+Sao+Paulo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/15 px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink transition hover:border-ink">
+                  <i data-lucide="navigation" class="h-3.5 w-3.5"></i> Rota
+                </a>
+                <a href="#reservas" class="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-cream transition hover:bg-cherry">Reservar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/unidade-higienopolis.jpg" alt="Salão da unidade Higienópolis" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1200" height="800">
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-leaf shadow-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Aberto hoje
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-xl uppercase">Higienópolis</h3>
+              <p class="mt-3 flex items-start gap-2 text-sm leading-6 text-ink/70">
+                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cherry"></i>
+                Rua Armando Penteado, 350<br>Higienópolis · São Paulo — SP
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="clock" class="h-4 w-4 shrink-0 text-cherry"></i>
+                Todos os dias · 11h às 00h
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="phone" class="h-4 w-4 shrink-0 text-cherry"></i>
+                <a href="tel:+551140028923" class="hover:text-cherry">(11) 4002-8923</a>
+              </p>
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+Armando+Penteado+350+Higienopolis+Sao+Paulo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/15 px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink transition hover:border-ink">
+                  <i data-lucide="navigation" class="h-3.5 w-3.5"></i> Rota
+                </a>
+                <a href="#reservas" class="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-cream transition hover:bg-cherry">Reservar</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-card transition duration-300 hover:-translate-y-1.5 hover:shadow-pop" data-reveal>
+            <div class="relative h-56 overflow-hidden">
+              <img src="images/unidade-pinheiros.jpg" alt="Salão da unidade Pinheiros" class="h-full w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="1200" height="800">
+              <span class="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-leaf shadow-sm">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Aberto hoje
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-display text-xl uppercase">Pinheiros</h3>
+              <p class="mt-3 flex items-start gap-2 text-sm leading-6 text-ink/70">
+                <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-cherry"></i>
+                Rua dos Pinheiros, 980<br>Pinheiros · São Paulo — SP
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="clock" class="h-4 w-4 shrink-0 text-cherry"></i>
+                Todos os dias · 11h às 23h30
+              </p>
+              <p class="mt-2 flex items-center gap-2 text-sm text-ink/70">
+                <i data-lucide="phone" class="h-4 w-4 shrink-0 text-cherry"></i>
+                <a href="tel:+551140028924" class="hover:text-cherry">(11) 4002-8924</a>
+              </p>
+              <div class="mt-5 grid grid-cols-2 gap-2">
+                <a href="https://www.google.com/maps/search/?api=1&query=Rua+dos+Pinheiros+980+Pinheiros+Sao+Paulo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-ink/15 px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink transition hover:border-ink">
+                  <i data-lucide="navigation" class="h-3.5 w-3.5"></i> Rota
+                </a>
+                <a href="#reservas" class="inline-flex items-center justify-center rounded-full bg-ink px-4 py-2.5 text-[10px] font-bold uppercase tracking-wide text-cream transition hover:bg-cherry">Reservar</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <p class="mt-8 flex flex-wrap items-center justify-center gap-2 text-center text-xs text-ink/65">
+          <i data-lucide="users" class="h-4 w-4"></i>
+          Aceitamos grupos de até 12 pessoas · estacionamento parceiro nas três unidades
+        </p>
+      </div>
+    </section>
+
+    <!-- RESERVAS -->
+    <section id="reservas" class="bg-butter py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="grid items-center gap-10 lg:grid-cols-5">
+
+          <div class="lg:col-span-3" data-reveal>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Garanta seu lugar</p>
+            <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Reservas</h2>
+            <p class="mt-4 max-w-xl text-sm leading-6 text-ink/65">
+              Garanta o seu lugar na sua Lanchonete preferida. Envie os dados e nossa equipe confirma
+              a disponibilidade pelo WhatsApp em poucos minutos.
+            </p>
+
+            <form id="reserveForm" class="mt-8 rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-soft sm:p-8" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                  <label for="rsvName" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Seu nome</label>
+                  <input id="rsvName" name="name" type="text" class="field" placeholder="Nome completo" required autocomplete="name">
+                </div>
+
+                <div>
+                  <label for="rsvPhone" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">WhatsApp</label>
+                  <input id="rsvPhone" name="phone" type="tel" class="field" placeholder="(11) 99999-9999" required autocomplete="tel">
+                </div>
+
+                <div>
+                  <label for="rsvUnit" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Unidade</label>
+                  <select id="rsvUnit" name="unit" class="field" required>
+                    <option value="">Escolha a casa</option>
+                    <option>Moema</option>
+                    <option>Higienópolis</option>
+                    <option>Pinheiros</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rsvDate" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Data</label>
+                  <input id="rsvDate" name="date" type="date" class="field" required>
+                </div>
+
+                <div>
+                  <label for="rsvTime" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Horário</label>
+                  <select id="rsvTime" name="time" class="field" required>
+                    <option value="">Escolha o horário</option>
+                    <option>11:30</option>
+                    <option>12:00</option>
+                    <option>12:30</option>
+                    <option>13:00</option>
+                    <option>13:30</option>
+                    <option>14:00</option>
+                    <option>18:00</option>
+                    <option>18:30</option>
+                    <option>19:00</option>
+                    <option>19:30</option>
+                    <option>20:00</option>
+                    <option>20:30</option>
+                    <option>21:00</option>
+                    <option>21:30</option>
+                    <option>22:00</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="rsvPeople" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Pessoas</label>
+                  <select id="rsvPeople" name="people" class="field" required>
+                    <option value="">Quantas pessoas?</option>
+                    <option value="1">1 pessoa</option>
+                    <option value="2" selected>2 pessoas</option>
+                    <option value="3">3 pessoas</option>
+                    <option value="4">4 pessoas</option>
+                    <option value="5">5 pessoas</option>
+                    <option value="6">6 pessoas</option>
+                    <option value="7">7 pessoas</option>
+                    <option value="8">8 pessoas</option>
+                    <option value="9">9 pessoas</option>
+                    <option value="10">10 pessoas</option>
+                    <option value="11">11 pessoas</option>
+                    <option value="12">12 pessoas</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-2">
+                  <label for="rsvNote" class="mb-1.5 block text-xs font-bold uppercase tracking-wide text-ink/70">Observações <span class="font-normal normal-case text-ink/65">(opcional)</span></label>
+                  <input id="rsvNote" name="note" type="text" class="field" placeholder="Aniversário, cadeirinha, restrição alimentar...">
+                </div>
+              </div>
+
+              <button type="submit" class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 text-[11px] font-black uppercase tracking-widest text-cream transition hover:bg-cherry">
+                <i data-lucide="send" class="h-4 w-4"></i>
+                Enviar pedido de reserva
+              </button>
+              <p class="mt-3 flex items-center justify-center gap-1.5 text-center text-[11px] text-ink/65">
+                <i data-lucide="lock" class="h-3.5 w-3.5"></i>
+                Seus dados são usados apenas para confirmar a reserva.
+              </p>
+            </form>
+          </div>
+
+          <div class="relative lg:col-span-2" data-reveal>
+            <div class="overflow-hidden rounded-[2rem] border-[6px] border-white/70 shadow-pop">
+              <img src="images/reservas.jpg" alt="Mesa posta com hambúrgueres, salada e milk-shakes" class="h-[320px] w-full object-cover sm:h-[420px] lg:h-[560px]" loading="lazy" width="1400" height="933">
+            </div>
+            <div class="absolute -left-2 top-5 rounded-2xl bg-sun px-4 py-3 shadow-soft sm:-left-5">
+              <p class="font-display text-sm leading-none">Reserve com antecedência</p>
+              <p class="mt-1 text-[10px] font-bold uppercase tracking-wide text-ink/70">Grupos de até 12 pessoas</p>
+            </div>
+            <div class="absolute -bottom-5 right-3 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-soft sm:right-6">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-teal/30 text-[#35565b]">
+                <i data-lucide="phone" class="h-5 w-5"></i>
+              </span>
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-wide text-ink/65">Prefere ligar?</p>
+                <a href="tel:+551140028922" class="font-display text-sm leading-none hover:text-cherry">(11) 4002-8922</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos" class="bg-cream py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="flex flex-wrap items-end justify-between gap-5" data-reveal>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Quem prova, volta</p>
+            <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">O que a cidade diz</h2>
+          </div>
+          <div class="flex items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3 shadow-card">
+            <span class="font-display text-2xl leading-none">4,9</span>
+            <div>
+              <div class="flex text-sun" aria-hidden="true">★★★★★</div>
+              <p class="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-ink/65">+2 mil avaliações no Google</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+
+          <figure class="flex flex-col rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-card" data-reveal>
+            <div class="flex text-sun" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-sm leading-7 text-ink/70">
+              “O Amarelinho é simplesmente o melhor X-Egg da cidade. O ovo vem no ponto e a maionese da casa
+              faz toda a diferença. Já virou programa de domingo em família.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-4">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-butter font-display text-sm">CR</span>
+              <div>
+                <p class="text-sm font-bold">Camila R.</p>
+                <p class="text-[11px] text-ink/65">Cliente desde 2015 · Moema</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-card" data-reveal>
+            <div class="flex text-sun" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-sm leading-7 text-ink/70">
+              “Pedi pelo WhatsApp e chegou em 35 minutos, tudo quentinho. O Bombom Barbecue é absurdo de bom
+              e as fritas continuam crocantes na entrega. Recomendo demais.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-4">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-teal/40 font-display text-sm">DM</span>
+              <div>
+                <p class="text-sm font-bold">Diego M.</p>
+                <p class="text-[11px] text-ink/65">Pedido delivery · Pinheiros</p>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="flex flex-col rounded-[1.75rem] border border-ink/10 bg-white p-6 shadow-card" data-reveal>
+            <div class="flex text-sun" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-sm leading-7 text-ink/70">
+              “Amo o Bowl Capricho: leve, fresco e muito bem servido. Reservei mesa pelo WhatsApp para o aniversário
+              da minha mãe e a equipe cuidou de tudo com muito carinho.”
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3 border-t border-ink/10 pt-4">
+              <span class="grid h-10 w-10 place-items-center rounded-full bg-sun/40 font-display text-sm">FA</span>
+              <div>
+                <p class="text-sm font-bold">Fernanda A.</p>
+                <p class="text-[11px] text-ink/65">Reserva de aniversário · Higienópolis</p>
+              </div>
+            </figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM -->
+    <section id="instagram" class="bg-white py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="text-center" data-reveal>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">@lanchonetadacidade</p>
+          <h2 class="mt-2 font-display text-2xl uppercase leading-tight sm:text-3xl">Acompanhe a Lanchonete da Cidade no Instagram</h2>
+          <p class="mt-3 text-sm text-ink/70">Bastidores, novidades do cardápio e aquela dose diária de fome.</p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[1.5rem]" data-reveal>
+            <img src="images/insta-1.jpg" alt="Publicação do Instagram da Lanchonete da Cidade" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="900" height="900">
+            <span class="absolute inset-0 grid place-items-center bg-ink/45 opacity-0 transition group-hover:opacity-100">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-white text-ink">
+                <i data-lucide="instagram" class="h-6 w-6"></i>
+              </span>
+            </span>
+          </a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[1.5rem]" data-reveal>
+            <img src="images/insta-2.jpg" alt="Milk-shake da Lanchonete da Cidade no Instagram" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="900" height="900">
+            <span class="absolute inset-0 grid place-items-center bg-ink/45 opacity-0 transition group-hover:opacity-100">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-white text-ink">
+                <i data-lucide="instagram" class="h-6 w-6"></i>
+              </span>
+            </span>
+          </a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="group relative overflow-hidden rounded-[1.5rem]" data-reveal>
+            <img src="images/insta-3.jpg" alt="Sobremesa da Lanchonete da Cidade no Instagram" class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105" loading="lazy" width="900" height="900">
+            <span class="absolute inset-0 grid place-items-center bg-ink/45 opacity-0 transition group-hover:opacity-100">
+              <span class="grid h-12 w-12 place-items-center rounded-full bg-white text-ink">
+                <i data-lucide="instagram" class="h-6 w-6"></i>
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-cherry underline-offset-4 hover:underline">
+            <i data-lucide="instagram" class="h-5 w-5"></i>
+            Siga nosso Instagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="bg-cream py-20">
+      <div class="mx-auto max-w-3xl px-5">
+
+        <div class="text-center" data-reveal>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Dúvidas frequentes</p>
+          <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Ficou com alguma dúvida?</h2>
+          <p class="mt-3 text-sm text-ink/70">Separamos as respostas para as perguntas que mais recebemos.</p>
+        </div>
+
+        <div class="mt-9 space-y-3" data-reveal>
+          <details class="group rounded-2xl border border-ink/10 bg-white px-5 shadow-sm" open>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-bold">
+              Vocês entregam em toda São Paulo?
+              <i data-lucide="plus" class="faq-plus h-5 w-5 shrink-0 text-cherry"></i>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-6 text-ink/70">
+              Entregamos em um raio de até 5 km de cada unidade (Moema, Higienópolis e Pinheiros). A taxa é de
+              R$ 7,90 e fica grátis em pedidos acima de R$ 60. Para outras regiões, consulte a disponibilidade
+              pelo WhatsApp ou peça pelo iFood.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-ink/10 bg-white px-5 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-bold">
+              Como faço para reservar uma mesa?
+              <i data-lucide="plus" class="faq-plus h-5 w-5 shrink-0 text-cherry"></i>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-6 text-ink/70">
+              É simples: preencha o formulário de reservas nesta página ou chame no WhatsApp. Confirmamos a
+              disponibilidade em poucos minutos. Reservas para grupos de até 12 pessoas, com tolerância de 15
+              minutos de atraso.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-ink/10 bg-white px-5 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-bold">
+              Quais são os horários de funcionamento?
+              <i data-lucide="plus" class="faq-plus h-5 w-5 shrink-0 text-cherry"></i>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-6 text-ink/70">
+              Atendemos todos os dias. Moema e Pinheiros funcionam das 11h às 23h (Pinheiros até 23h30) e
+              Higienópolis das 11h à meia-noite. O café da manhã é servido todos os dias até as 11h.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-ink/10 bg-white px-5 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-bold">
+              Tem opções vegetarianas ou veganas?
+              <i data-lucide="plus" class="faq-plus h-5 w-5 shrink-0 text-cherry"></i>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-6 text-ink/70">
+              Sim! Temos o Veggie do Bairro, bowls, saladas e porções vegetarianas. Para opções veganas,
+              avise no pedido que adaptamos os ingredientes — a maionese da casa pode ser substituída pela
+              versão de castanha.
+            </p>
+          </details>
+
+          <details class="group rounded-2xl border border-ink/10 bg-white px-5 shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-left text-sm font-bold">
+              Quais são as formas de pagamento?
+              <i data-lucide="plus" class="faq-plus h-5 w-5 shrink-0 text-cherry"></i>
+            </summary>
+            <p class="pb-5 pr-8 text-sm leading-6 text-ink/70">
+              No delivery e na retirada aceitamos Pix, dinheiro e cartão de crédito ou débito na entrega.
+              Nas unidades, aceitamos todas as bandeiras, Pix e vale-refeição.
+            </p>
+          </details>
+        </div>
+
+        <p class="mt-8 text-center text-sm text-ink/70">
+          Não encontrou o que procurava?
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="font-bold text-cherry underline-offset-4 hover:underline">Fale com a gente no WhatsApp</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="bg-[#edf2f2] py-20">
+      <div class="mx-auto max-w-7xl px-5">
+
+        <div class="grid items-center gap-12 lg:grid-cols-2">
+
+          <div class="relative" data-reveal>
+            <div class="overflow-hidden rounded-[2rem] border-[6px] border-white shadow-pop">
+              <img src="images/salao.jpg" alt="Salão retrô da Lanchonete da Cidade" class="h-[340px] w-full object-cover sm:h-[460px]" loading="lazy" width="1600" height="1067">
+            </div>
+            <div class="absolute -right-2 -top-5 grid h-24 w-24 -rotate-6 place-items-center rounded-full border-[3px] border-ink bg-sun text-center shadow-card sm:-right-5">
+              <span class="font-display text-xs uppercase leading-tight">Desde<br><span class="text-lg">2003</span></span>
+            </div>
+            <div class="absolute -bottom-5 left-5 rounded-2xl bg-ink px-5 py-3 text-cream shadow-soft sm:left-8">
+              <p class="font-display text-sm leading-none">Padrão capricho</p>
+              <p class="mt-1 text-[10px] font-bold uppercase tracking-wide text-cream/60">Do café ao último pedido</p>
+            </div>
+          </div>
+
+          <div data-reveal>
+            <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-cherry">Nossa história</p>
+            <h2 class="mt-2 font-display text-3xl uppercase leading-tight sm:text-4xl">Uma lanchonete de verdade</h2>
+            <div class="mt-5 space-y-4 text-sm leading-7 text-ink/65">
+              <p>
+                Em 2003, abrimos as portas de uma pequena casa em Moema com uma ideia simples: ser uma lanchonete
+                de verdade, pronta para receber todo mundo com alegria, a qualquer hora do dia.
+              </p>
+              <p>
+                Mais de 20 anos depois, o balcão continua o mesmo — e a promessa também. Massas e molhos
+                preparados na casa, ingredientes frescos, pão quentinho e aquele atendimento que faz você se
+                sentir em casa. Foi dessa história que nasceram clássicos queridos da cidade, como o Amarelinho
+                e o Bombom Barbecue.
+              </p>
+              <p>
+                Hoje somos três casas em São Paulo, mas cada pedido ainda é feito como o primeiro: no capricho.
+              </p>
+            </div>
+
+            <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-2xl bg-white px-3 py-4 text-center shadow-sm">
+                <p class="font-display text-2xl leading-none text-cherry">20+</p>
+                <p class="mt-1.5 text-[10px] font-bold uppercase tracking-wide text-ink/65">anos de história</p>
+              </div>
+              <div class="rounded-2xl bg-white px-3 py-4 text-center shadow-sm">
+                <p class="font-display text-2xl leading-none text-cherry">3</p>
+                <p class="mt-1.5 text-[10px] font-bold uppercase tracking-wide text-ink/65">casas em SP</p>
+              </div>
+              <div class="rounded-2xl bg-white px-3 py-4 text-center shadow-sm">
+                <p class="font-display text-2xl leading-none text-cherry">4,9</p>
+                <p class="mt-1.5 text-[10px] font-bold uppercase tracking-wide text-ink/65">nota no Google</p>
+              </div>
+              <div class="rounded-2xl bg-white px-3 py-4 text-center shadow-sm">
+                <p class="font-display text-2xl leading-none text-cherry">100%</p>
+                <p class="mt-1.5 text-[10px] font-bold uppercase tracking-wide text-ink/65">feito na casa</p>
+              </div>
+            </div>
+
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="rounded-full border border-teal-deep/30 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#35565b]">Ingredientes frescos</span>
+              <span class="rounded-full border border-teal-deep/30 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#35565b]">Feito na hora</span>
+              <span class="rounded-full border border-teal-deep/30 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#35565b]">Pet friendly</span>
+              <span class="rounded-full border border-teal-deep/30 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#35565b]">Acessível</span>
+            </div>
+
+            <a href="#reservas" class="mt-7 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-[11px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+              Reserve sua mesa
+              <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <!-- RODAPÉ -->
+  <footer id="contato" class="bg-ink text-cream">
+
+    <div class="border-b border-white/10">
+      <div class="mx-auto grid max-w-7xl items-center gap-6 px-5 py-10 md:grid-cols-2">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.22em] text-sun">Bem-vindo à mesa</p>
+          <h2 class="mt-2 font-display text-2xl uppercase leading-tight sm:text-3xl">Novidades e cupons no seu e-mail</h2>
+          <p class="mt-2 text-sm text-cream/55">Receba lançamentos do cardápio e ofertas exclusivas. Sem spam, prometido.</p>
+        </div>
+        <form id="newsletterForm" class="flex flex-col gap-2 sm:flex-row" novalidate>
+          <label for="newsEmail" class="sr-only">Seu e-mail</label>
+          <input id="newsEmail" type="email" required placeholder="seu@email.com" autocomplete="email" class="w-full rounded-full border border-white/15 bg-white/10 px-5 py-3.5 text-sm text-cream outline-none transition placeholder:text-cream/60 focus:border-sun focus:ring-4 focus:ring-sun/20">
+          <button type="submit" class="shrink-0 rounded-full bg-sun px-6 py-3.5 text-[11px] font-black uppercase tracking-widest text-ink transition hover:bg-white">Quero receber</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="mx-auto grid max-w-7xl gap-10 px-5 py-12 sm:grid-cols-2 lg:grid-cols-4">
+
+      <div>
+        <a href="#inicio" class="flex items-center gap-3" aria-label="Lanchonete da Cidade — início">
+          <span class="grid h-11 w-11 place-items-center rounded-full bg-sun text-2xl font-black leading-none text-ink">✳</span>
+          <span class="leading-none">
+            <span class="block font-display text-base uppercase">Lanchonete</span>
+            <span class="mt-1 block text-[9px] font-bold uppercase tracking-[0.34em] text-cream/65">da Cidade</span>
+          </span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-6 text-cream/55">
+          Toda hora, no capricho. Hamburgueres, bowls, milk-shakes e aquele café da manhã que abraça.
+        </p>
+        <div class="mt-5 flex gap-2">
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream/70 transition hover:border-sun hover:bg-sun hover:text-ink">
+            <i data-lucide="instagram" class="h-4 w-4"></i>
+          </a>
+          <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream/70 transition hover:border-sun hover:bg-sun hover:text-ink">
+            <i data-lucide="facebook" class="h-4 w-4"></i>
+          </a>
+          <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream/70 transition hover:border-sun hover:bg-sun hover:text-ink">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.2em] text-cream/65">Navegue</h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-cream/70">
+          <li><a href="#cardapio" class="transition hover:text-sun">Cardápio completo</a></li>
+          <li><a href="#delivery" class="transition hover:text-sun">Delivery</a></li>
+          <li><a href="#unidades" class="transition hover:text-sun">Nossas casas</a></li>
+          <li><a href="#reservas" class="transition hover:text-sun">Reservas</a></li>
+          <li><a href="#faq" class="transition hover:text-sun">Dúvidas frequentes</a></li>
+          <li><a href="#sobre" class="transition hover:text-sun">Sobre nós</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.2em] text-cream/65">Fale com a gente</h3>
+        <ul class="mt-4 space-y-3 text-sm text-cream/70">
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="message-circle" class="mt-0.5 h-4 w-4 shrink-0 text-sun"></i>
+            <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" class="transition hover:text-sun">(11) 99999-9999<br><span class="text-xs text-cream/65">Pedidos e reservas</span></a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="mail" class="mt-0.5 h-4 w-4 shrink-0 text-sun"></i>
+            <a href="mailto:contato@lanchonetadacidade.com.br" class="transition hover:text-sun">contato@lanchonetadacidade.com.br</a>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-sun"></i>
+            <span>Moema · Higienópolis · Pinheiros<br><span class="text-xs text-cream/65">São Paulo — SP</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-[11px] font-bold uppercase tracking-[0.2em] text-cream/65">Horários</h3>
+        <ul class="mt-4 space-y-2 text-sm text-cream/70">
+          <li class="flex justify-between gap-3"><span>Moema</span><span class="text-cream/65">11h – 23h</span></li>
+          <li class="flex justify-between gap-3"><span>Higienópolis</span><span class="text-cream/65">11h – 00h</span></li>
+          <li class="flex justify-between gap-3"><span>Pinheiros</span><span class="text-cream/65">11h – 23h30</span></li>
+        </ul>
+        <p class="mt-4 flex items-center gap-2 text-xs text-cream/65">
+          <i data-lucide="credit-card" class="h-4 w-4"></i>
+          Pix · Crédito · Débito · VR
+        </p>
+        <a href="#cardapio" class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:border-sun hover:text-sun">
+          Pedir agora
+          <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+        </a>
+      </div>
+    </div>
+
+    <div id="sobre-projeto" class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-5 py-8">
+
+        <div class="grid gap-5 rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-xs leading-5 text-cream/55 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sun">Integrantes</p>
+            <p class="mt-1.5">Nome do integrante 1<br>Nome do integrante 2<br>Nome do integrante 3<br>Nome do integrante 4</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sun">Disciplina</p>
+            <p class="mt-1.5">Nome da disciplina</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sun">Curso</p>
+            <p class="mt-1.5">Nome do curso</p>
+          </div>
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-sun">Mês/Ano</p>
+            <p class="mt-1.5">Novembro/2026</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex flex-col items-center justify-between gap-2 text-center text-[11px] text-cream/60 sm:flex-row sm:text-left">
+          <p>© <span id="year">2026</span> Lanchonete da Cidade. Todos os direitos reservados.</p>
+          <p>Projeto acadêmico · HTML + Tailwind CSS · Site demonstrativo</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY DA SACOLA -->
+  <div id="cartOverlay" class="closed fixed inset-0 z-[70] bg-ink/60 backdrop-blur-sm" aria-hidden="true"></div>
+
+  <!-- SACOLA -->
+  <aside id="cartDrawer" class="closed fixed inset-y-0 right-0 z-[80] flex h-full w-full max-w-md flex-col bg-cream shadow-pop" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true" inert>
+    <header class="flex items-start justify-between gap-4 border-b border-ink/10 px-5 py-4">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#35565b]">Seu pedido</p>
+        <h2 id="cartTitle" class="font-display text-2xl uppercase leading-tight">Sacola</h2>
+      </div>
+      <button id="closeCart" type="button" class="grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white text-ink transition hover:border-ink" aria-label="Fechar sacola">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto">
+
+      <div id="cartEmpty" class="px-6 py-16 text-center">
+        <span class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-butter/70 text-ink/65">
+          <i data-lucide="shopping-bag" class="h-9 w-9"></i>
+        </span>
+        <h3 class="mt-5 font-display text-xl uppercase">Sua sacola está vazia</h3>
+        <p class="mx-auto mt-2 max-w-xs text-sm leading-6 text-ink/70">
+          Que tal começar por um Amarelinho ou por um Bowl Capricho? O cardápio está esperando por você.
+        </p>
+        <button id="cartShopBtn" type="button" class="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-[11px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">
+          Explorar cardápio
+          <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div id="cartContent" class="hidden">
+        <ul id="cartItems" class="divide-y divide-ink/10 px-5"></ul>
+
+        <div class="space-y-5 px-5 py-5">
+
+          <div id="freeShipBox" class="rounded-2xl border border-teal-deep/20 bg-teal/20 p-3.5">
+            <p id="freeShipText" class="text-xs font-semibold text-ink/70">Faltam R$ 60,00 para o frete grátis</p>
+            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/70">
+              <div id="freeShipBar" class="h-full rounded-full bg-teal-deep transition-all duration-500" style="width:0%"></div>
+            </div>
+          </div>
+
+          <div>
+            <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-ink/65">Como você quer receber?</p>
+            <div class="grid grid-cols-2 gap-2 rounded-2xl bg-ink/5 p-1">
+              <label class="cursor-pointer">
+                <input type="radio" name="fulfillment" value="delivery" class="peer sr-only" checked>
+                <span class="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink/70 transition peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-sm">
+                  <i data-lucide="bike" class="h-4 w-4"></i> Entrega
+                </span>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="fulfillment" value="pickup" class="peer sr-only">
+                <span class="flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-[10px] font-bold uppercase tracking-wide text-ink/70 transition peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-sm">
+                  <i data-lucide="store" class="h-4 w-4"></i> Retirada
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="deliveryFields" class="grid gap-3">
+            <div>
+              <label for="customerAddress" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Endereço de entrega</label>
+              <input id="customerAddress" type="text" class="field" placeholder="Rua, número e complemento" autocomplete="street-address">
+            </div>
+            <div>
+              <label for="customerDistrict" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Bairro</label>
+              <input id="customerDistrict" type="text" class="field" placeholder="Seu bairro" autocomplete="address-level3">
+            </div>
+          </div>
+
+          <div id="pickupFields" class="hidden">
+            <label for="pickupUnit" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Unidade para retirada</label>
+            <select id="pickupUnit" class="field">
+              <option value="Moema">Moema — Alameda dos Maracatins, 1200</option>
+              <option value="Higienópolis">Higienópolis — Rua Armando Penteado, 350</option>
+              <option value="Pinheiros">Pinheiros — Rua dos Pinheiros, 980</option>
+            </select>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="customerName" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Seu nome</label>
+              <input id="customerName" type="text" class="field" placeholder="Nome completo" autocomplete="name">
+            </div>
+            <div>
+              <label for="customerPhone" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">WhatsApp</label>
+              <input id="customerPhone" type="tel" class="field" placeholder="(11) 99999-9999" autocomplete="tel">
+            </div>
+          </div>
+
+          <div class="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label for="paymentMethod" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Pagamento</label>
+              <select id="paymentMethod" class="field">
+                <option>Pix</option>
+                <option>Cartão na entrega</option>
+                <option>Dinheiro</option>
+              </select>
+            </div>
+            <div>
+              <label for="orderNote" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Observação</label>
+              <input id="orderNote" type="text" class="field" placeholder="Sem cebola, troco..." autocomplete="off">
+            </div>
+          </div>
+
+          <div>
+            <label for="couponInput" class="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-ink/65">Cupom de desconto</label>
+            <div class="flex gap-2">
+              <input id="couponInput" type="text" class="field" placeholder="Digite seu cupom" autocomplete="off">
+              <button id="couponBtn" type="button" class="shrink-0 rounded-xl bg-ink px-4 text-[10px] font-bold uppercase tracking-widest text-cream transition hover:bg-cherry">Aplicar</button>
+            </div>
+            <p class="mt-2 text-[11px] text-ink/65">Dica: use o cupom <strong class="text-cherry">CIDADE10</strong> e ganhe 10% off.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <footer id="cartFooter" class="hidden border-t border-ink/10 bg-white px-5 py-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-ink/65">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">R$ 0,00</span>
+        </div>
+        <div id="deliveryRow" class="flex justify-between text-ink/65">
+          <span>Entrega</span>
+          <span id="cartDelivery">R$ 0,00</span>
+        </div>
+        <div id="discountRow" class="hidden justify-between font-semibold text-leaf">
+          <span>Desconto (CIDADE10)</span>
+          <span id="cartDiscount">- R$ 0,00</span>
+        </div>
+        <div class="flex items-center justify-between border-t border-ink/10 pt-2 font-display text-lg">
+          <span>Total</span>
+          <span id="cartTotal">R$ 0,00</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" type="button" class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-4 text-[11px] font-black uppercase tracking-widest text-white transition hover:bg-[#1eb958]">
+        <i data-lucide="message-circle" class="h-4 w-4"></i>
+        Enviar pedido no WhatsApp
+      </button>
+      <p class="mt-2 text-center text-[10px] leading-4 text-ink/65">
+        Você será direcionado ao WhatsApp com o resumo do pedido. Nenhum pagamento é feito neste site.
+      </p>
+    </footer>
+  </aside>
+
+  <!-- BOTÕES FLUTUANTES -->
+  <a href="https://wa.me/5511999999999" target="_blank" rel="noopener noreferrer" aria-label="Fale pelo WhatsApp" class="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition hover:scale-105">
+    <span class="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-20" aria-hidden="true"></span>
+    <i data-lucide="message-circle" class="relative h-7 w-7"></i>
+    <span class="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-lg bg-ink px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-cream opacity-0 shadow-lg transition group-hover:opacity-100 lg:block">Fale com a gente</span>
+  </a>
+
+  <button id="backToTop" type="button" aria-label="Voltar ao topo" class="pointer-events-none fixed bottom-24 right-5 z-40 grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white text-ink opacity-0 shadow-card transition hover:bg-ink hover:text-cream">
+    <i data-lucide="arrow-up" class="h-4 w-4"></i>
+  </button>
+
+  <!-- NOTIFICAÇÕES -->
+  <div id="toastContainer" class="pointer-events-none fixed bottom-5 left-1/2 z-[100] flex w-[calc(100%-2.5rem)] max-w-sm -translate-x-1/2 flex-col gap-2 sm:left-6 sm:translate-x-0" aria-live="polite"></div>
+
+  <!-- SCRIPTS -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
