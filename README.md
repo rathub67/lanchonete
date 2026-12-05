@@ -22,6 +22,7 @@ Site estático e completo de uma lanchonete, feito apenas com **HTML + Tailwind 
 ├── index.html          # toda a estrutura e o visual (Tailwind)
 ├── app.js              # cardápio, sacola, cupom, checkout e reservas
 ├── favicon.svg
+├── sitemap.xml         # mapa do site para mecanismos de busca
 ├── images/             # fotos locais (não dependem de links externos)
 ├── scripts/            # script usado para baixar as fotos (opcional)
 └── README.md
@@ -86,6 +87,19 @@ git push origin main
 O GitHub Pages reconstrói automaticamente em alguns instantes. O site é 100% estático — sem workflow, sem build.
 
 Caso queira publicar em outra conta, crie um repositório novo, envie os arquivos e ative em **Settings → Pages → Deploy from a branch → main → / (root)**.
+
+## Aparecer no Google
+
+O site já está tecnicamente liberado para indexação (sem `noindex`, com `canonical`, dados estruturados e `sitemap.xml`). Mesmo assim, o Google não indexa na hora: pode levar de alguns dias a algumas semanas.
+
+Para acelerar e acompanhar:
+
+1. Abra o [Google Search Console](https://search.google.com/search-console) e crie uma propriedade do tipo **Prefixo de URL** com `https://rathub67.github.io/lanchonete/`.
+2. Verifique a propriedade. O jeito mais fácil é pelo **arquivo HTML de verificação**: baixe o arquivo que o Google fornecer e coloque na raiz deste projeto (ao lado do `index.html`), depois faça o push.
+3. Em **Sitemaps**, envie `https://rathub67.github.io/lanchonete/sitemap.xml`.
+4. Em **Inspeção de URL**, cole `https://rathub67.github.io/lanchonete/` e clique em **Solicitar indexação**.
+
+Dica: buscar pelo nome exato **“Lanchonete do Federic”** tende a funcionar melhor do que termos genéricos como “lanchonete em São Paulo”.
 
 ## Observações
 
